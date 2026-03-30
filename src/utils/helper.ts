@@ -1,5 +1,6 @@
 import { type ClassValue, clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
+import type { IWatchlistItem } from "../types";
 
 export const getErrorMessage = (error: any) => {
   let errorMessage;
@@ -32,3 +33,12 @@ export const getTheme = () => {
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
+
+export const getWatchlist = (): IWatchlistItem[] => {
+  const data = localStorage.getItem("watchlist");
+  return data ? JSON.parse(data) : [];
+};
+
+export const saveWatchlist = (items: IWatchlistItem[]): void => {
+  localStorage.setItem("watchlist", JSON.stringify(items));
+};
